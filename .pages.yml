@@ -5,17 +5,24 @@ media:
   extensions: [jpg, jpeg, png, webp]
   maxsize: 15MB
   rename: safe
+actions:
+  - name: zurueck
+    label: Letzte Änderung zurücknehmen
+    workflow: zurueck.yml
 content:
   - name: oeffnungszeiten
     label: Öffnungszeiten
     type: file
     path: inhalt/oeffnungszeiten.json
+    operations: false
     fields:
       - name: zeilen
         label: Zeiten
         description: Eine Zeile je Zeitraum
         type: object
-        list: true
+        list:
+          collapsible:
+            summary: "{tage}"
         fields:
           - name: tage
             label: Tage
@@ -32,6 +39,7 @@ content:
     label: Aktuelle Meldung
     type: file
     path: inhalt/aktuelles.json
+    operations: false
     fields:
       - name: zeigen
         label: Meldung auf der Webseite zeigen
@@ -46,6 +54,7 @@ content:
     label: Großes Foto
     type: file
     path: inhalt/foto.json
+    operations: false
     fields:
       - name: bild
         label: Foto
