@@ -1,0 +1,37 @@
+# Knopf in der Pflegemaske: nimmt die letzte Änderung an den Inhalten zurück.
+# Noch einmal gedrückt, stellt er sie wieder her. Beides bleibt im Verlauf.
+name: Letzte Änderung zurücknehmen
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Angaben der Pflegemaske (werden nicht verwendet)
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: zurueck
+  cancel-in-progress: false
+jobs:
+  zurueck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Letzte Inhaltsänderung zurücknehmen
+        run: |
+          git config user.name "Pflegemaske"
+          git config user.email "pflegemaske@users.noreply.github.com"
+          letzte=$(git log -1 --diff-filter=M --format=%H -- 'inhalt/*.json')
+          if [ -z "$letzte" ]; then echo "Keine Änderung zum Zurücknehmen gefunden."; exit 1; fi
+          git revert --no-edit "$letzte"
+          git push origin main
+      - name: Webseite neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run online.yml --repo "$GITHUB_REPOSITORY" --ref main
