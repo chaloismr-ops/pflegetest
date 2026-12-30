@@ -1,0 +1,57 @@
+# Felder der Pflegemaske. Nur was hier steht, kann der Betrieb ändern.
+media:
+  input: inhalt/bilder
+  output: inhalt/bilder
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 15MB
+  rename: safe
+content:
+  - name: oeffnungszeiten
+    label: Öffnungszeiten
+    type: file
+    path: inhalt/oeffnungszeiten.json
+    fields:
+      - name: zeilen
+        label: Zeiten
+        description: Eine Zeile je Zeitraum
+        type: object
+        list: true
+        fields:
+          - name: tage
+            label: Tage
+            type: string
+            required: true
+          - name: zeit
+            label: Uhrzeit
+            type: string
+            required: true
+      - name: hinweis
+        label: Hinweis unter den Zeiten
+        type: string
+  - name: aktuelles
+    label: Aktuelle Meldung
+    type: file
+    path: inhalt/aktuelles.json
+    fields:
+      - name: zeigen
+        label: Meldung auf der Webseite zeigen
+        type: boolean
+      - name: titel
+        label: Überschrift
+        type: string
+      - name: text
+        label: Text
+        type: text
+  - name: foto
+    label: Großes Foto
+    type: file
+    path: inhalt/foto.json
+    fields:
+      - name: bild
+        label: Foto
+        description: Querformat wirkt am besten. Das Foto wird automatisch verkleinert.
+        type: image
+      - name: beschreibung
+        label: Was ist zu sehen?
+        description: Für Menschen, die das Bild nicht sehen können
+        type: string
