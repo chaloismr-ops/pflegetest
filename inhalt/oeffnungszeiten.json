@@ -1,7 +1,17 @@
 {
   "zeilen": [
-    { "tage": "Montag bis Donnerstag", "zeit": "8 bis 17 Uhr" },
-    { "tage": "Freitag", "zeit": "8 bis 13 Uhr" }
+    {
+      "tage": "Montag bis Donnerstag",
+      "zeit": "8 bis 17 Uhr"
+    },
+    {
+      "tage": "Freitag",
+      "zeit": "8 bis 12 Uhr"
+    },
+    {
+      "tage": "Samstag",
+      "zeit": "nach Vereinbarung"
+    }
   ],
   "hinweis": "Ausstellung nach Anmeldung"
 }
